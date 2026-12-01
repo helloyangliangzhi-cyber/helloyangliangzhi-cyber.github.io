@@ -9,8 +9,8 @@ interface Props {
 }
 
 const {
-  title = "杨两只｜无限袤 MAU Studio｜Brand & Creative Studio",
-  description = "从研究、策略与文字出发，为品牌建立清晰的定位、故事、内容与创意方向，让想法真正落地。",
+  title = "无限袤｜Infinite Mau Studio｜Brand Language Consultancy",
+  description = "无限袤是一家专注于品牌语言与叙事的创意咨询机构，以编辑思维帮助品牌与组织做出更好的表达决策。",
 } = Astro.props;
 ---
 
@@ -24,6 +24,8 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="无限袤 Infinite Mau Studio" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={Astro.url} />
     <title>{title}</title>
   </head>
@@ -33,4 +35,3 @@ const {
     <Footer />
   </body>
 </html>
-

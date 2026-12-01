@@ -4,14 +4,14 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import CaseCard from "../../components/CaseCard.astro";
 const cases = (await getCollection("cases")).sort((a, b) => a.data.order - b.data.order);
 ---
-<BaseLayout title="Case Studies｜杨两只｜无限袤 MAU Studio" description="品牌策略、内容建设、创意概念、产品包装、展览与空间项目案例。">
+<BaseLayout title="Selected Work｜无限袤 Infinite Mau Studio" description="无限袤在品牌与营销、媒体与出版、空间与展览等领域的品牌语言、叙事、编辑与写作项目。">
   <div class="page-shell">
-    <section class="page-intro"><p class="eyebrow">Selected Work</p><div><h1 class="display">Case Studies</h1><p class="intro-copy">从品牌策略、长期内容到包装、展览与空间项目。每一个合作，都从理解问题与找到核心想法开始。</p></div></section>
-    <section class="case-filter" aria-label="案例分类">
+    <section class="page-intro"><p class="eyebrow">Selected Work</p><div><h1 class="display">理解问题，<br />组织价值，形成表达。</h1><p class="intro-copy">这些真实项目呈现无限袤如何通过研究、编辑、叙事与语言进入不同场景。案例只展示实际承担的工作，不扩大合作范围，也不虚构策略与成果。</p></div></section>
+    <section class="case-filter" aria-label="案例应用领域">
       <button type="button" class="active" data-filter="all">All</button>
-      <button type="button" data-filter="brand-strategy">Brand &amp; Strategy</button>
-      <button type="button" data-filter="content-editorial">Content &amp; Editorial</button>
-      <button type="button" data-filter="creative-experience">Creative &amp; Experience</button>
+      <button type="button" data-filter="brand-strategy">Brand &amp; Marketing</button>
+      <button type="button" data-filter="content-editorial">Media &amp; Publishing</button>
+      <button type="button" data-filter="creative-experience">Space &amp; Exhibition</button>
     </section>
     <section class="section case-list-section"><div class="case-grid">{cases.map((entry, index) => <CaseCard entry={entry} index={index} />)}</div></section>
   </div>
@@ -20,15 +20,9 @@ const cases = (await getCollection("cases")).sort((a, b) => a.data.order - b.dat
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
   const cards = document.querySelectorAll<HTMLElement>("[data-case-category]");
-
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const filter = button.dataset.filter;
-      buttons.forEach((item) => item.classList.toggle("active", item === button));
-      cards.forEach((card) => {
-        card.hidden = filter !== "all" && card.dataset.caseCategory !== filter;
-      });
-    });
-  });
+  buttons.forEach((button) => button.addEventListener("click", () => {
+    const filter = button.dataset.filter;
+    buttons.forEach((item) => item.classList.toggle("active", item === button));
+    cards.forEach((card) => { card.hidden = filter !== "all" && card.dataset.caseCategory !== filter; });
+  }));
 </script>
-

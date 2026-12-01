@@ -6,64 +6,70 @@ import CaseCard from "../components/CaseCard.astro";
 const featured = (await getCollection("cases"))
   .filter((item) => item.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
+
+const services = [
+  ["01", "Consulting", "咨询", "发现核心价值，建立品牌语言、叙事与信息体系。"],
+  ["02", "Editorial & Writing", "编辑与写作", "以编辑判断、内容组织与语言创作，让意义进入不同媒介。"],
+  ["03", "Naming", "命名", "为品牌、产品、空间与内容建立具有策略性和辨识度的语言身份。"],
+  ["04", "Training", "培训", "通过定制工作坊，建立团队的表达、编辑与叙事能力。"],
+];
+
+const areas = [
+  ["01", "Brand & Marketing", "品牌与营销"],
+  ["02", "Media & Publishing", "媒体与出版"],
+  ["03", "Space & Exhibition", "空间与展览"],
+  ["04", "Corporate Communications", "企业与组织沟通"],
+];
 ---
 
 <BaseLayout>
   <section class="hero">
     <div class="hero-id">
-      <div><p class="hero-name">杨两只｜无限袤 MAU Studio</p><p class="hero-role">Brand &amp; Creative Studio</p></div>
-      <p class="eyebrow">Shanghai · Independent Creative Practice</p>
+      <div><p class="hero-name">无限袤｜Infinite Mau Studio</p><p class="hero-role">Brand Language Consultancy.</p></div>
+      <p class="eyebrow">Where imagination takes root.</p>
     </div>
-    <h1>让想象，<br />在现实<span>生根。</span></h1>
+    <h1>让想象<br />在现实<span>生根。</span></h1>
     <div class="hero-bottom">
-      <p>我从研究、策略与文字出发，为品牌建立清晰的定位、故事、内容与创意方向，让想法真正落地。</p>
-      <div class="button-row"><a class="button" href="/cases/">View Cases</a><a class="button secondary" href="/contact/">Contact</a></div>
+      <p>无限袤是一家专注于品牌语言与叙事的创意咨询机构。我们以编辑思维为核心方法，帮助品牌与组织发现自身价值，建立独特、清晰且可持续的表达。</p>
+      <div class="button-row"><a class="button" href="/services/">Explore Services</a><a class="button secondary" href="/contact/">Contact</a></div>
     </div>
   </section>
 
   <div class="page-shell">
-    <section class="section">
-      <div class="section-head"><p class="eyebrow">What I Do</p><h2>从核心想法，<br />到真实发生。</h2></div>
-      <div class="service-grid">
-        <article class="service-card"><span class="num">01</span><h3>品牌策略与叙事</h3><p>梳理品牌定位、核心主张与故事，建立可持续使用的品牌内容基础。</p></article>
-        <article class="service-card"><span class="num">02</span><h3>品牌内容建设</h3><p>规划社交媒体、栏目与长期内容方向，让品牌形成稳定而有辨识度的表达。</p></article>
-        <article class="service-card"><span class="num">03</span><h3>创意概念与策划</h3><p>为品牌项目、传播与线下体验建立创意主题、内容结构与完整故事线。</p></article>
-        <article class="service-card"><span class="num">04</span><h3>产品与包装叙事</h3><p>从产品概念、命名与包装文案出发，把产品价值转化为可感知的体验。</p></article>
-        <article class="service-card"><span class="num">05</span><h3>展览与空间内容</h3><p>为展览、商业空间与设计项目梳理叙事，让内容在真实场景中发生。</p></article>
-      </div>
-      <div class="service-entry"><p>暂时说不清品牌表达的问题在哪里？</p><a class="arrow-link" href="/services/#brand-checkup">了解 45 分钟品牌表达体检 <span>↗</span></a></div>
+    <section class="section belief-statement">
+      <div class="section-head"><p class="eyebrow">Our Belief</p><h2>表达，是一种<br />组织价值的能力。</h2></div>
+      <div class="statement-copy"><p>视觉让品牌被辨认，语言让品牌被听见，叙事让品牌被理解和记住。</p><p>无限袤关注的不只是语言本身，也关注语言形成之前的研究、价值发现、信息筛选、内容组织与故事建构。我们不仅帮助客户完成表达，更帮助客户做出更好的表达决策。</p></div>
     </section>
 
     <section class="section">
-      <div class="section-head"><p class="eyebrow">Featured Cases</p><h2>Selected Work</h2></div>
+      <div class="section-head"><p class="eyebrow">Our Services</p><h2>四项专业服务</h2></div>
+      <div class="service-grid service-grid-four">{services.map(([num, en, title, copy]) => <article class="service-card"><span class="num">{num} · {en}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
+      <div class="service-entry"><p>Brand Language &amp; Narrative，贯穿所有专业服务。</p><a class="arrow-link" href="/services/">查看完整服务体系 <span>↗</span></a></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><p class="eyebrow">Selected Work</p><h2>代表项目</h2></div>
       <div class="case-grid">{featured.map((entry, index) => <CaseCard entry={entry} index={index} />)}</div>
     </section>
 
     <section class="section">
-      <div class="about-preview">
-        <h2>我是杨两只，也是无限袤 MAU Studio 的创意主理人。</h2>
-        <div>
-          <p>我持续研究品牌如何通过策略、故事、内容与创意，建立人与品牌之间的连接。</p>
-          <p>从艺术设计、媒体编辑到品牌项目，我习惯先理解问题、找到核心，再把想法转化为能够被看见、理解和体验的现实。</p>
-          <a class="arrow-link" href="/about/">More About Me <span>↗</span></a>
-        </div>
-      </div>
-      <div class="credential-row"><p>艺术设计背景</p><p>媒体与内容经验</p><p>品牌策略与创意实践</p></div>
+      <div class="section-head"><p class="eyebrow">Our Areas</p><h2>能力进入不同的<br />商业与文化场景。</h2></div>
+      <div class="area-grid">{areas.map(([num, en, title]) => <article><span>{num}</span><p>{en}</p><h3>{title}</h3></article>)}</div>
     </section>
 
-    <section class="section studio-notes">
-      <div class="section-head"><p class="eyebrow">Studio Notes</p><h2>创意如何从一个念头，<br />逐渐成为现实。</h2></div>
-      <div class="studio-notes-content">
-        <p>在“无限袤 MAU Studio”的小红书账号，我会分享更多创意项目的落地案例、过程记录，以及仍在生长中的概念与想法。</p>
-        <a class="button" href="https://xhslink.cn/m/1u6DD3sjsmd" target="_blank" rel="noreferrer">前往无限袤 MAU Studio <span>↗</span></a>
-      </div>
+    <section class="section">
+      <div class="section-head"><p class="eyebrow">Our Approach</p><h2>Editorial Thinking<br />编辑思维</h2></div>
+      <div class="method-grid"><article class="method-item"><span>01 · Research &amp; Insight</span><h3>研究与洞察</h3><p>通过研究、采访、观察与信息分析，发现真正值得表达的价值。</p></article><article class="method-item"><span>02 · Editorial &amp; Narrative</span><h3>编辑与叙事</h3><p>筛选信息、组织内容、建构逻辑，将复杂内容转化为有意义的体系。</p></article><article class="method-item"><span>03 · Language &amp; Expression</span><h3>语言与表达</h3><p>以语言策略、文字创作与语境转译，形成准确、有辨识度的表达。</p></article></div>
+    </section>
+
+    <section class="section publication-section">
+      <div class="section-head"><p class="eyebrow">Independent Design Publication</p><h2>从设计出发，<br />理解当代生活。</h2></div>
+      <div class="publication-intro"><p>独立设计媒体是无限袤的另一项功能方向，通过原创研究、编辑观察与人物采访，积累设计、文化与当代生活的知识视野。</p><div class="publication-columns"><span>Interior Notes</span><span>Design and Culture</span><span>In Conversation</span></div></div>
     </section>
   </div>
 
   <section class="contact-band">
-    <p class="eyebrow">Contact</p>
-    <h2>如果你有一个想法，<br />我们可以从这里开始。</h2>
-    <div class="button-row"><a class="button" href="/contact/">开始交流</a><a class="button secondary" href="weixin://dl/chat?yoko858yoko">微信 yoko858yoko</a></div>
+    <p class="eyebrow">Contact</p><h2>从一个值得<br />解决的表达问题开始。</h2>
+    <div class="button-row"><a class="button" href="/contact/">合作咨询</a><a class="button secondary" href="mailto:498292554@qq.com">Email</a></div>
   </section>
 </BaseLayout>
-

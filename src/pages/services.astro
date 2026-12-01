@@ -1,53 +1,66 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-const services: Array<[string, string, string[]]> = [
-  ["01", "品牌策略与叙事", ["品牌定位与核心主张", "品牌故事", "品牌手册与产品命名"]],
-  ["02", "品牌内容建设", ["社媒内容策略", "内容栏目规划", "长期内容顾问"]],
-  ["03", "创意概念与项目策划", ["创意主题与概念", "项目故事线", "传播及线下体验内容"]],
-  ["04", "产品与包装叙事", ["产品概念与故事", "包装创意与文案", "详情页与视频脚本"]],
-  ["05", "展览与空间内容", ["展览内容结构", "展览前言与单元文案", "建筑与空间项目叙事"]],
+
+const services = [
+  {
+    num: "01", title: "咨询", english: "Consulting",
+    line: "Discover what matters. Define how it is expressed.",
+    description: "帮助品牌与组织发现核心价值，建立具有辨识度、逻辑性和延续性的语言与叙事体系，并为品牌表达提供专业的策略判断。",
+    items: ["Brand Research｜品牌研究与核心价值梳理", "Brand Voice｜品牌语言风格与表达体系", "Brand Narrative｜品牌故事与叙事体系", "Messaging｜核心信息与传播话语体系", "Content Strategy｜品牌内容策略与栏目规划", "Guidelines｜品牌语言及叙事应用指南", "Content Audit｜品牌内容与表达诊断", "Ongoing Advisory｜长期品牌表达与内容顾问"],
+  },
+  {
+    num: "02", title: "编辑与写作", english: "Editorial & Writing",
+    line: "Shape meaning. Bring stories to life.",
+    description: "通过编辑思维、叙事策划与语言创作，将品牌与组织的专业价值转化为不同媒介中的具体表达。",
+    items: ["Editorial Planning｜内容研究与编辑策划", "Brand Copywriting｜品牌文案、故事与深度内容", "Film & Video Scripts｜影片内容策划与视频脚本", "Books & Publications｜品牌手册、刊物与出版物", "Exhibition Narratives｜展览内容策划与空间叙事", "Interviews & Features｜人物采访与专题内容", "Digital Content｜自媒体、网站与数字内容", "Corporate Writing｜企业介绍、演讲稿与报告"],
+  },
+  {
+    num: "03", title: "命名", english: "Naming",
+    line: "Give ideas a name and an identity.",
+    description: "通过具有策略性、文化内涵与辨识度的语言，为品牌、产品、空间及内容建立独特身份。",
+    items: ["Brand Naming｜品牌命名", "Product Naming｜产品命名", "Collection Naming｜系列命名", "Project Naming｜空间及项目命名", "Editorial Naming｜内容 IP、栏目与刊物命名", "Naming Systems｜品牌命名体系与规范", "Taglines & Slogans｜品牌标语与传播主张"],
+  },
+  {
+    num: "04", title: "培训", english: "Training",
+    line: "Build the ability to communicate with clarity and confidence.",
+    description: "以定制工作坊及实际需求为导向，帮助品牌与组织建立自身的语言表达、编辑思维、内容组织与叙事能力。",
+    items: ["Brand Writing｜品牌语言与写作", "Storytelling｜品牌故事与叙事方法", "Editorial Thinking｜编辑思维与内容组织", "Content Planning｜内容策略与选题方法", "Brand Workshops｜品牌价值发现工作坊", "AI & Brand Language｜AI 时代的品牌表达管理"],
+  },
+];
+
+const areas = [
+  ["01", "Brand & Marketing", "品牌与营销", "品牌创立、品牌升级、产品发布、品牌传播、文化营销、品牌手册及长期内容建设。"],
+  ["02", "Media & Publishing", "媒体与出版", "独立出版、品牌刊物、专题报道、人物采访、数字媒体、视频内容及内容 IP。"],
+  ["03", "Space & Exhibition", "空间与展览", "商业空间、品牌门店、展览、文化项目、建筑内容及空间叙事。"],
+  ["04", "Corporate Communications", "企业与组织沟通", "企业介绍、组织文化、企业出版物、内部沟通、专业报告及对外传播内容。"],
 ];
 ---
-<BaseLayout title="Services｜杨两只｜无限袤 MAU Studio" description="提供品牌策略与叙事、品牌内容建设、创意概念、产品与包装叙事，以及展览与空间内容服务。">
+
+<BaseLayout title="Services｜无限袤 Infinite Mau Studio" description="无限袤提供品牌语言咨询、编辑与写作、命名及定制培训，应用于品牌、媒体、空间展览与组织沟通。">
   <div class="page-shell">
-    <section class="page-intro"><p class="eyebrow">Services</p><div><h1 class="display">从想法出发，<br />让创意落地。</h1><p class="intro-copy">无限袤 MAU Studio 由杨两只主导，从研究、策略与文字出发，为品牌建立清晰的故事、内容与创意方向，并推进它们成为可以使用和感知的真实成果。</p></div></section>
-    <section class="section">{services.map(([num, title, items]) => <article class="service-detail"><span class="num">{num}</span><h2>{title}</h2><ul>{items.map((item) => <li>{item}</li>)}</ul></article>)}</section>
+    <section class="page-intro"><p class="eyebrow">Our Services</p><div><h1 class="display">专业判断，<br />形成有效表达。</h1><p class="intro-copy">Brand Language &amp; Narrative 是无限袤长期深耕的专业领域。我们以 Editorial Thinking 为方法，通过咨询、编辑与写作、命名及培训，帮助品牌建立能够长期使用的表达资产。</p></div></section>
+
+    <section class="section service-offers">
+      <div class="section-head"><p class="eyebrow">Professional Services</p><h2>四项专业服务</h2></div>
+      {services.map((service) => <article class="service-detail service-pillar"><span class="num">{service.num}</span><div class="service-detail-title"><p class="service-english">{service.english}</p><h2>{service.title}</h2><p>{service.description}</p><strong>{service.line}</strong></div><ul>{service.items.map((item) => <li>{item}</li>)}</ul></article>)}
+      <p class="service-scope-note">完整项目通常从人民币 10,000 元起。具体费用根据项目目标、研究范围、参与人员、交付内容与合作周期综合评估，并在合作前书面确认。</p>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><p class="eyebrow">Our Areas</p><h2>四个应用领域</h2></div>
+      <div class="area-grid area-grid-detail">{areas.map(([num, en, title, copy]) => <article><span>{num}</span><p>{en}</p><h3>{title}</h3><div>{copy}</div></article>)}</div>
+    </section>
+
     <section class="section checkup-section" id="brand-checkup">
-      <div class="checkup-intro">
-        <p class="eyebrow">Brand Expression Check-up</p>
-        <div>
-          <h2>45 分钟<br />品牌表达体检</h2>
-          <p>如果你已经意识到品牌的表达有些问题，却暂时说不清问题在哪里，我们可以先从一次聚焦的对话开始。</p>
-        </div>
-      </div>
-      <div class="checkup-detail">
-        <p class="checkup-lead">围绕一个当下最需要解决的品牌语言问题，判断表达中的卡点、梳理优先级，并给出下一步可以行动的方向。</p>
-        <div class="checkup-points">
-          <div><span>01</span><p>适合品牌主理人、内容负责人，以及正在重新梳理品牌表达的团队。</p></div>
-          <div><span>02</span><p>可以讨论品牌介绍、品牌故事、产品表达或社媒内容方向中的具体问题。</p></div>
-          <div><span>03</span><p>这是一次微型诊断，适合先确认问题；如需完整策略与文案，可再进入项目合作。</p></div>
-        </div>
-        <a class="button" href="https://xhslink.com/m/3gzbUEHAzhs" target="_blank" rel="noreferrer">在小红书查看并预约 ↗</a>
-      </div>
+      <div class="checkup-intro"><p class="eyebrow">Brand Expression Check-up</p><div><h2>45 分钟<br />品牌表达体检</h2><p>如果你已经意识到品牌表达存在问题，却暂时说不清问题在哪里，可以先从一次聚焦的诊断开始。</p></div></div>
+      <div class="checkup-detail"><p class="checkup-lead">围绕一个当下最需要解决的品牌语言问题，判断表达卡点、梳理优先级，并给出下一步可行动的方向。</p><div><div class="checkup-points"><div><span>01</span><p>适合品牌主理人、内容负责人，以及正在重新梳理品牌表达的团队。</p></div><div><span>02</span><p>可以讨论品牌介绍、品牌故事、项目叙事或长期内容方向中的具体问题。</p></div><div><span>03</span><p>这是一次微型诊断；如需完整策略与内容，可再进入项目合作。</p></div></div><a class="button" href="https://xhslink.com/m/3gzbUEHAzhs" target="_blank" rel="noreferrer">在小红书查看并预约 ↗</a></div></div>
     </section>
-    <section class="section"><div class="section-head"><p class="eyebrow">How I Work</p><h2>研究、提炼、<br />表达。</h2></div><div class="method-grid"><article class="method-item"><span>01</span><h3>理解与研究</h3><p>从项目背景、目标、文化语境与用户出发，理解品牌真正需要解决的问题。</p></article><article class="method-item"><span>02</span><h3>提炼核心方向</h3><p>从复杂信息中提炼值得表达的核心，建立策略、创意概念与内容结构。</p></article><article class="method-item"><span>03</span><h3>表达与落地</h3><p>完成策略、文字与内容交付，让创意方向进入真实的品牌、产品与空间场景。</p></article></div></section>
-    <section class="section faq-section">
-      <div class="section-head"><p class="eyebrow">FAQ</p><h2>合作常见问题</h2></div>
-      <div class="faq-list">
-        <details open>
-          <summary><span>01</span><h3>如何开始合作？</h3></summary>
-          <p>你可以通过邮件、微信或小红书，简单说明品牌或项目背景、目前希望解决的问题，以及大致时间安排。我会先了解需求，再与你确认合作范围、交付内容与项目节奏。</p>
-        </details>
-        <details>
-          <summary><span>02</span><h3>项目如何收费？</h3></summary>
-          <p>费用会根据项目目标、工作范围、交付内容与合作周期综合评估，完整项目通常从人民币 10,000 元起。沟通需求后会提供具体报价，并在开始前确认交付范围、时间节点与修改方式。如果暂时不确定是否需要完整项目，也可以先从 45 分钟的品牌表达体检开始。</p>
-        </details>
-        <details>
-          <summary><span>03</span><h3>如何签约与沟通？</h3></summary>
-          <p>支持全国及海外线上沟通，并可通过电子合同完成签约。我常驻上海，如项目需要，也可以根据双方时间安排当面沟通。合作过程会在关键节点同步方向与反馈。</p>
-        </details>
-      </div>
-    </section>
+
+    <section class="section faq-section"><div class="section-head"><p class="eyebrow">FAQ</p><h2>合作常见问题</h2></div><div class="faq-list">
+      <details open><summary><span>01</span><h3>如何开始合作？</h3></summary><p>请简单说明品牌或项目、希望解决的表达问题、已有资料、时间计划与大致预算。我会据此判断适合从咨询、编辑与写作、命名或定制工作坊中的哪一项开始。</p></details>
+      <details><summary><span>02</span><h3>项目如何收费？</h3></summary><p>完整项目通常从人民币 10,000 元起。费用会根据项目目标、研究范围、访谈与参与人员、交付内容及合作周期综合评估，并在开始前书面确认。</p></details>
+      <details><summary><span>03</span><h3>是否只提供文案执行？</h3></summary><p>无限袤的工作通常从问题定义、价值发现与信息判断开始，再进入策略、结构与具体创作。也可以承接边界明确的编辑与写作项目，但不会把复杂问题简化为孤立的文字交付。</p></details>
+      <details><summary><span>04</span><h3>如何签约与沟通？</h3></summary><p>支持全国及海外线上沟通，并可通过电子合同完成签约。常驻上海，如项目需要，也可根据双方时间安排当面沟通或现场工作。</p></details>
+    </div></section>
   </div>
 </BaseLayout>
-
